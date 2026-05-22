@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="playGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a855f7" />
+      <stop offset="50%" stop-color="#ec4899" />
+      <stop offset="100%" stop-color="#f43f5e" />
+    </linearGradient>
+    <path id="sparkle" d="M50,0 C50,30 70,50 100,50 C70,50 50,70 50,100 C50,70 30,50 0,50 C30,50 50,30 50,0 Z" />
+  </defs>
+  
+  <rect x="20" y="20" width="360" height="360" rx="80" fill="#0b0f19" stroke="#1e293b" stroke-width="4"/>
+  
+  <path d="M 160 125 L 280 200 L 160 275 Z" fill="url(#playGrad)" stroke="url(#playGrad)" stroke-width="35" stroke-linejoin="round" />
+  
+  <g transform="translate(250, 60) scale(0.9)">
+    <use href="#sparkle" fill="#ffffff" />
+  </g>
+  
+  <g transform="translate(60, 240) scale(0.5)">
+    <use href="#sparkle" fill="#00d8ff" />
+  </g>
+</svg>

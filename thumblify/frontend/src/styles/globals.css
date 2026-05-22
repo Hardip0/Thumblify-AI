@@ -1,0 +1,177 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #5b7fe8;
+  --color-accent: #a855f7;
+  --color-bg: #08090d;
+  --color-surface: #0f1117;
+  --color-border: rgba(255,255,255,0.06);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: var(--color-bg);
+  color: #e8eaf0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+html:not(.dark) body {
+  filter: invert(1) hue-rotate(180deg);
+  background-color: #f7f6f2; /* Inverted background */
+}
+
+html:not(.dark) img,
+html:not(.dark) video,
+html:not(.dark) .btn-gradient,
+html:not(.dark) .gradient-text {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb { background: rgba(91,127,232,0.4); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(91,127,232,0.7); }
+
+/* Glass card */
+.glass {
+  background: rgba(15,17,23,0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--color-border);
+}
+
+.glass-light {
+  background: rgba(255,255,255,0.03);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #5b7fe8 0%, #a855f7 50%, #ec4899 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glow effect */
+.glow-primary {
+  box-shadow: 0 0 30px rgba(91,127,232,0.25), 0 0 60px rgba(91,127,232,0.1);
+}
+
+.glow-accent {
+  box-shadow: 0 0 30px rgba(168,85,247,0.25), 0 0 60px rgba(168,85,247,0.1);
+}
+
+/* Gradient button */
+.btn-gradient {
+  background: linear-gradient(135deg, #5b7fe8, #a855f7);
+  transition: all 0.3s ease;
+}
+
+.btn-gradient:hover {
+  background: linear-gradient(135deg, #4a68d4, #9333ea);
+  box-shadow: 0 0 30px rgba(91,127,232,0.4), 0 0 60px rgba(168,85,247,0.2);
+  transform: translateY(-1px);
+}
+
+/* Mesh gradient background */
+.mesh-bg {
+  background: 
+    radial-gradient(ellipse at 20% 20%, rgba(91,127,232,0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(168,85,247,0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(236,72,153,0.05) 0%, transparent 70%),
+    #08090d;
+}
+
+/* Card hover */
+.card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(91,127,232,0.3);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 30px rgba(91,127,232,0.1);
+}
+
+/* Loading spinner */
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(91,127,232,0.2);
+  border-top-color: #5b7fe8;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Animated grid */
+.grid-overlay {
+  background-image: var(--tw-bg-grid-pattern);
+  background-size: 60px 60px;
+}
+
+/* Input styles */
+.input-dark {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: #e8eaf0;
+  transition: all 0.2s ease;
+}
+.input-dark:focus {
+  outline: none;
+  border-color: rgba(91,127,232,0.5);
+  box-shadow: 0 0 0 3px rgba(91,127,232,0.1);
+  background: rgba(255,255,255,0.06);
+}
+.input-dark::placeholder { color: rgba(232,234,240,0.35); }
+
+/* Thumbnail card */
+.thumbnail-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.06);
+  transition: all 0.3s ease;
+}
+.thumbnail-card:hover .thumbnail-overlay {
+  opacity: 1;
+}
+.thumbnail-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 16px;
+}
+
+/* Progress bar */
+.progress-bar {
+  height: 3px;
+  background: linear-gradient(90deg, #5b7fe8, #a855f7);
+  border-radius: 2px;
+  animation: progress 2s ease-in-out infinite;
+}
+@keyframes progress {
+  0% { width: 0%; }
+  50% { width: 70%; }
+  100% { width: 100%; }
+}
